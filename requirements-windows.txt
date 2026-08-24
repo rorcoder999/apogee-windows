@@ -1,0 +1,20 @@
+# APOGEE dependencies, Windows build.
+#
+# Everything here has a prebuilt win_amd64 wheel, so `pip install` needs no
+# compiler and takes seconds. That is worth preserving -- numpy and sgp4 are
+# both C extensions, and a machine without Build Tools would otherwise fail at
+# install time with an error that says nothing useful about the cause.
+fastapi>=0.110
+uvicorn[standard]>=0.29
+httpx>=0.27
+numpy>=1.26
+sgp4>=2.23
+
+# uvloop is deliberately absent: it does not build on Windows at all.
+# `uvicorn[standard]` already excludes it by environment marker, so the extra
+# resolves cleanly here -- it just falls back to the stock asyncio loop, which
+# is fine for a single-worker server that spends its time in numpy.
+
+# Test-only. Harmless to install, and `.\apogee.ps1 test` expects them.
+skyfield>=1.48
+pytest>=8.0
