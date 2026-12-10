@@ -51,3 +51,6 @@ landrop.config.json
 # os
 .DS_Store
 Thumbs.db
+
+# Local assistant working files
+.claude/
